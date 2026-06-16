@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+  <title>Show And Hide Password</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    .main-container {
+      background-color: #f1bdf7;
+      width: 300px;
+      padding: 20px;
+      margin: 100px auto;
+      border-radius: 2px;
+      border: 2px solid #d4b8c9;
+    }
+
+    .input-container {
+      background-color: rgb(247, 230, 247);
+      padding: 10px;
+      border-radius: 5px;
+      display: flex;
+    }
+
+    .user-input {
+      border: none;
+      width: 250px;
+      font-size: 14px;
+      background-color: #fef9fe;
+      color: #2d4063;
+    }
+
+    .user-input:focus {
+      outline: none;
+    }
+
+    .view-icon {
+      width: 20px;
+      height: 20px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="main-container">
+    <div class="input-container">
+      <input type="password"
+       id="user-input" 
+       placeholder="Enter Password" 
+       class="user-input" />
+       
+      <img src="hide.png"
+       id="view" alt="view" 
+       class="view-icon" 
+       onclick="handleEyeClick()" />
+    </div>
+  </div>
+
+  <script>
+    function handleEyeClick() {
+      const inputElement = document.getElementById("user-input");
+      const viewElement = document.getElementById("view");
+
+      if (inputElement.type === "password") {
+        inputElement.type = "text";
+        viewElement.src = "view.png";
+      } else {
+        inputElement.type = "password";
+        viewElement.src = "hide.png";
+      }
+    }
+  </script>
+</body>
+
+</html>
